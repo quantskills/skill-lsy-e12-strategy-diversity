@@ -1,6 +1,44 @@
 ---
-name: strategy-diversity-constraint
-description: 在固定任务/模型/搜索预算下，用代码-信号-持仓-收益四路联合相似度识别重复策略，对比"无多样性约束"与"多样性约束"两臂的有效独立策略数与组合风险。适用于策略批量生成后的去重、选型与组合构建前置约束检查。
+name: skill-lsy-e12-strategy-diversity
+description: Detect homogeneity among AI-generated candidate strategies using four-channel code/signal/position/return similarity clustering and evaluate whether diversity constraints improve OOS portfolio risk. Use when deduplicating or selecting strategy pools.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-lsy-e12-strategy-diversity
+  repository_url: https://github.com/quantskills/skill-lsy-e12-strategy-diversity
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / 林木茂盛🌳
+  catalog:
+    category: "07"
+    subcategory: 07.signal-stability
+  workflow:
+    primary_stage: evaluation
+    workflow_stages:
+    - factor-screening
+    - portfolio-construction
+    - evaluation
+  tags:
+  - strategy-diversity
+  - similarity-clustering
+  - ai-strategies
+  - portfolio-selection
+  - oos-validation
+  requires: []
+  summary_zh: 用代码-信号-持仓-收益四路联合相似度聚类检测 AI 策略同质化，并对照检验多样性约束对样本外组合的影响。
+  summary_en: Detects AI-strategy homogeneity via four-channel similarity clustering and tests whether diversity constraints improve OOS portfolios.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # 策略多样性约束（strategy-diversity-constraint）
@@ -84,3 +122,14 @@ python scripts/step3_eval.py     # 两臂指标 + 有效数 + 逐年滚动
 - [ ] 有效策略数用簇数而非"去重后条数"
 - [ ] 成本口径写明（本次为 2bp/单边假设，非撮合实测）
 - [ ] 失败边界与等价回放范围写在前面的文档里，而不是附录
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Candidate strategy pools, backtest equity/position logs, and frozen benchmark outputs archived under `outputs/` and executed via PandaAI EVO.
+- **核心假设**：Four-channel similarity captures meaningful functional redundancy among candidate strategies evaluated over identical asset universes and fee schedules.
+- **关键参数**：Similarity threshold (τ=0.70), channel combination weights, pool size (120), target selection count (10), and rolling annual OOS windows.
+- **适用限制**：Empirical results show structural deduplication does not guarantee out-of-sample Sharpe improvement when underlying candidate alpha is weak.
+- **风险边界**：Diagnostic and research evaluation tool only; diversity constraints reduce concentration in-sample but cannot substitute for genuine OOS edge.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **林木茂盛🌳** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。

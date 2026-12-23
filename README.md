@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # 策略多样性约束实验（量枢院第四期 · 第三题 D=0.85）
 
 **一句话结论**：在固定任务、固定模型、固定搜索预算（120 个候选策略）下，加入"四路联合相似度 + τ=0.70 连通聚类"的多样性约束后，名义 10 个策略的**有效独立策略数从 2 提升到 10**、**最大配对相关从 0.955 降到 0.679**、样本内 Sharpe 从 0.971 升到 1.087；但**样本外没有任何改善**（OOS Sharpe −0.54 → −0.79，逐年滚动 7 年只有 3 年更好）。因此这是一个**高价值负结果**：多样性约束是"结构诊断 + 风险上限"工具，不是 alpha 来源；而"IS Sharpe top-K"选型本身是重复下注。
@@ -105,3 +107,14 @@ python scripts/step3_eval.py     # 两臂 IS/OOS/ALL + 有效策略数 + 逐年�
 - OOS 最大回撤并非全面改善：τ≤0.75 多为更浅（−10.7%~−15.7%），τ≥0.80 反而更深（−20.2%~−21.6%）。
 
 完整表与读法见 `docs/敏感性扫描.md`，数据见 `outputs/sensitivity_tau.csv`、`outputs/sensitivity_weight.csv`。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Candidate strategy pools, backtest equity/position logs, and frozen benchmark outputs archived under `outputs/` and executed via PandaAI EVO.
+- **核心假设**：Four-channel similarity captures meaningful functional redundancy among candidate strategies evaluated over identical asset universes and fee schedules.
+- **关键参数**：Similarity threshold (τ=0.70), channel combination weights, pool size (120), target selection count (10), and rolling annual OOS windows.
+- **适用限制**：Empirical results show structural deduplication does not guarantee out-of-sample Sharpe improvement when underlying candidate alpha is weak.
+- **风险边界**：Diagnostic and research evaluation tool only; diversity constraints reduce concentration in-sample but cannot substitute for genuine OOS edge.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **林木茂盛🌳** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
